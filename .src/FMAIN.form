@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,195.1429,100)
-  Icon = Picture["flatdrake.svg"]
   Resizable = False
   AutoResize = True
   { Label1 Label

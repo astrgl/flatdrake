@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,64,77)
-  Icon = Picture["flatdrake.svg"]
   { LBLTITOLO Label
     MoveScaled(4,2,57,4)
     Font = Font["+7"]

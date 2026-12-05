@@ -13,6 +13,7 @@ Public Sub BTNOK_Click()
 End
 
 Public Sub Form_Open()
+  Me.Icon = Picture.Load("flatdrake.svg")   
 ' FMAIN.Enabled = False
  FMAIN.FMAINLOCK
  BTNOK.Picture = Picture.Load(FMAIN.$PATHICONS & "ok" & FMain.$THEMESSUFFIX)

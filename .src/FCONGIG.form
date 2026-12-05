@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0.1429,0.1429,64,60)
-  Icon = Picture["flatdrake.svg"]
   { LBLDRAKETRAY Label
     MoveScaled(2,22,60,13)
     Border = Border.Plain
@@ -77,8 +76,8 @@
   { CMBTHEMES ComboBox
     MoveScaled(44.2857,8.4286,15,3.1429)
     Background = Color.Transparent
-    List = [("Oxygen"), ("Breeze"), ("Breeze Dark")]
     Border = False
+    List = [("Oxygen"), ("Breeze"), ("Breeze Dark")]
   }
   { LBLUSERMODE Label
     MoveScaled(2,42.2857,60,9)

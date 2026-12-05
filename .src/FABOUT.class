@@ -1,7 +1,7 @@
 ' Gambas class file
 
 Public Sub Form_Open()
-
+  Me.Icon = Picture.Load("flatdrake.svg")   
 'BTNCLOSE.Text = Fmain.Btnclose.Text
 BTNCLOSE.Picture = Picture.Load(FMAIN.$PATHICONS & "close" & FMain.$THEMESSUFFIX)
 TextArea1.Text = File.Load("/usr/share/flatdrake/flatdrake-ABOUT")

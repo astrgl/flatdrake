@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,96,13)
-  Icon = Picture["flatdrake.svg"]
   Opacity = 95
   { TXTSTATO Label
     MoveScaled(0,2,96,3)

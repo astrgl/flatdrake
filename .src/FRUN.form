@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,96,13)
-  Icon = Picture["flatdrake.svg"]
   Opacity = 95
   { BTNSTOP Button
     MoveScaled(40.1429,7.5714,15.7143,4)

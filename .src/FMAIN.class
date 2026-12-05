@@ -34,6 +34,7 @@ Public $USERMODE As String          'SERVE A INSTALLARE LE APP NELLA PARTIZIONE 
 Public $FRUNLOCK As Integer         'SERVE A IMPEDIRE APERTURE INDESIDERATE DI FRUN
 
 Public Sub Form_Open()
+Me.Icon = Picture.Load("flatdrake.svg")
 'TOOLTIP E TESTI*******************************************************************************
  Dim flTTP As File  
  Dim jTTP As Byte
@@ -44,8 +45,7 @@ Public Sub Form_Open()
  Dim jCFG As Byte
  Dim s$CFG As String
  Dim ss$CFG As New String[]
-'***********************************************************************************************  
- 
+   
 'controllo esistenza delle directory del programma********************************************
    If Not Exist(User.Home &/ ".config/flatdrake/") Then
       Mkdir User.Home &/ "/.config/flatdrake/"
@@ -176,60 +176,23 @@ Public Sub Form_Open()
    '$LANG = "ru_RU"
    '$DISTRO = "pippo"
    '$DISTRO = "OpenMandriva" 
+  LOADLOGO
+'*****************************************************************************************************
    
-  If InStr($DISTRO, "OpenMandriva", 0, gb.IgnoreCase) Then
-            If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
-            PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/OMA.png")
-         Else If $THEMES = "BreezeDark"
-            PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/OMA.png")
-         Endif
-     Else 
-         If InStr($DISTRO, "ROSA", 0, gb.IgnoreCase) Then
-          If $LANG = "ru_RU" Then
-            If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
-                PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/POCA.png")   
-            Else If $THEMES = "BreezeDark"
-                PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/POCA-BD.png")   
-            Endif
-           Spinner1.X = 479
-           Spinner1.Y = 364
-           Spinner1.Height = 45
-           Spinner1.Width = 98
-          Else  
-            If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
-                 PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/ROSA.png")   
-            Else If $THEMES = "BreezeDark"
-                  PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/ROSA-BD.png")   
-            Endif
-            Spinner1.X = 490
-            Spinner1.Y = 364
-            Spinner1.Height = 45
-            Spinner1.Width = 98 
-          Endif
-    Else 
-         PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/LINUX.png")
-         ' Spinner1.X = 633
-         ' Spinner1.Y = 554
-         ' Spinner1.Height = 45
-         ' Spinner1.Width = 98
-         'METTENDO A 0 LO SPINNER NON VIENE VISUALIZZATO
-         Spinner1.Height = 0
-         Spinner1.Width = 0
-    Endif
-  Endif
-  
-  'IMPOSTA LA DIMENSIONE DELLA FINESTRA IN BASE ALLA RISOLUZIONE DELLO SCHERMO***VECCHIA GESTIONE******
+ 'IMPOSTA LA DIMENSIONE DELLA FINESTRA IN BASE ALLA RISOLUZIONE DELLO SCHERMO***VECCHIA GESTIONE******
   ' Shell "xrandr --current |grep '*'" To $RISOLUZIONE
   ' $RISOLUZIONEX = Val(Str(Right(Left($risoluzione, 7), 4)))
   ' $RISOLUZIONEY = Val(Str(Right(Left($risoluzione, 12), 4)))
   ' RESOLUTION
   
   'IMPOSTA LA DIMENSIONE DELLA FINESTRA IN BASE ALLA RISOLUZIONE DELLO SCHERMO
-   Shell "xrandr --current |grep '*'" To $RISOLUZIONE
-   $RISOLUZIONEX = Val(Str(Right(Left($risoluzione, 7), 4)))
-   $RISOLUZIONEY = Val(Str(Right(Left($risoluzione, 12), 4)))
-   $RISOLUZIONEXMAX = $RISOLUZIONEX
-   $RISOLUZIONEYMAX = $RISOLUZIONEY
+   'Shell "xrandr --current |grep '*'" To $RISOLUZIONE
+   '$RISOLUZIONEX = Val(Str(Right(Left($risoluzione, 7), 4)))
+   '$RISOLUZIONEY = Val(Str(Right(Left($risoluzione, 12), 4)))
+   '$RISOLUZIONEXMAX = $RISOLUZIONEX
+   '$RISOLUZIONEYMAX = $RISOLUZIONEY
+   $RISOLUZIONEXMAX = Desktop.W
+   $RISOLUZIONEYMAX = Desktop.H
    If Exist(User.Home &/ ".config/flatdrake/memosize") Then
       LOADSIZE
    Else 
@@ -238,7 +201,7 @@ Public Sub Form_Open()
       RESOLUTION   
       BTNRESOLUTION_Click    
    Endif
-   
+ 
   'CARICA I PARAMETRI DI CONFIG*************************************************
   $COLORTEXT = "NERO"
   If Exist(User.Home &/ "/.config/flatdrake/config.txt") Then
@@ -669,6 +632,58 @@ Public Sub FMAINUNLOCK()
   After 1 Do $FRUNLOCK = 0
   
 End
+Private Sub LOADLOGO()
+   If InStr($DISTRO, "OpenMandriva", 0, gb.IgnoreCase) Then
+      If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
+         PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/OMA.png")
+      Else If $THEMES = "BreezeDark"
+         PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/OMA.png")
+      Endif
+  Else If InStr($DISTRO, "ROSA", 0, gb.IgnoreCase) Then
+      If $LANG = "ru_RU" Then
+        If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
+            PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/POCA.png")   
+        Else If $THEMES = "BreezeDark"
+            PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/POCA-BD.png")   
+        Endif
+        Spinner1.X = 479
+        Spinner1.Y = 364
+        Spinner1.Height = 45
+        Spinner1.Width = 98
+      Else  
+        If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
+            PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/ROSA.png")   
+        Else If $THEMES = "BreezeDark"
+            PictureBox1.Picture = Picture.Load("/usr/share/dnfdrake/ROSA-BD.png")   
+        Endif
+        Spinner1.X = 490
+        Spinner1.Y = 364
+        Spinner1.Height = 45
+        Spinner1.Width = 98 
+      Endif
+  Else If InStr($DISTRO, "openmamba", 0, gb.IgnoreCase) Then
+      If $THEMES = "Oxygen" Or If $THEMES = "Breeze" Then
+         PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/MAMBA.png")
+         Spinner1.X = 623
+      Else If $THEMES = "BreezeDark"
+         PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/MAMBA-BD.png")
+         Spinner1.X = 623
+      Endif      
+  Else 
+      PictureBox1.Picture = Picture.Load("/usr/share/flatdrake/LINUX.png")
+    ' Spinner1.X = 633
+    ' Spinner1.Y = 554
+    ' Spinner1.Height = 45
+    ' Spinner1.Width = 98
+     'METTENDO A 0 LO SPINNER NON VIENE VISUALIZZATO
+      Spinner1.Height = 0
+       Spinner1.Width = 0
+    'Endif
+  Endif
+  
+  
+  
+End
 
 
 Private Sub EXITROUTIN()
@@ -1054,9 +1069,15 @@ Public Sub LOADSIZE()
       If $RISOLUZIONEX < 1280 Then
          $RISOLUZIONEX = 1280 
       Endif
+      If $RISOLUZIONEX > Desktop.W Then
+         $RISOLUZIONEX = Desktop.W
+      Endif
       $RISOLUZIONEY = Replace(ss$SIZE[3], "_", " ")
       If $RISOLUZIONEY < 500 Then
          $RISOLUZIONEY = 500
+      Endif
+       If $RISOLUZIONEY > Desktop.H Then
+         $RISOLUZIONEY = Desktop.H
       Endif
       Next 
    flSIZE.Close  

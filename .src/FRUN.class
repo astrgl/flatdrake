@@ -8,6 +8,7 @@ Public Sub MONITORVIEW_MouseDown()
 End
 
 Public Sub Form_Open()
+  Me.Icon = Picture.Load("flatdrake.svg")   
 'FMAIN.Enabled = False 
 FMAIN.FMAINLOCK
 ' If FMAIN.Spinner1.Visible = True Then

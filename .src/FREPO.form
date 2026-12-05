@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,56,27)
-  Icon = Picture["flatdrake.svg"]
   { BTNCLOSE Button
     MoveScaled(20,21,16,4)
   }

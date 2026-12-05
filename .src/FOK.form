@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,44,14.2857)
-  Icon = Picture["flatdrake.svg"]
   { !BTNOK Button
     MoveScaled(14,8,16,4)
     #Public = True
